@@ -284,7 +284,13 @@ namespace Pixelpart
         /// <summary>
         /// Linear acceleration applied to each particle over its lifetime.
         /// </summary>
-        public PixelpartAnimatedPropertyFloat Acceleration { get; }
+        public PixelpartAnimatedPropertyFloat LinearAcceleration { get; }
+
+        /// <summary>
+        /// Linear acceleration applied to each particle over its lifetime.
+        /// </summary>
+        [Obsolete("Use LinearAcceleration instead.")]
+        public PixelpartAnimatedPropertyFloat Acceleration => LinearAcceleration;
 
         /// <summary>
         /// Acceleration of each particle towards the emitter over its lifetime.
@@ -394,8 +400,8 @@ namespace Pixelpart
                 PixelpartPlugin.PixelpartParticleTypeGetRotation(effectRuntimePtr, id));
             RotationBySpeed = new PixelpartAnimatedPropertyFloat3(
                 PixelpartPlugin.PixelpartParticleTypeGetRotationBySpeed(effectRuntimePtr, id));
-            Acceleration = new PixelpartAnimatedPropertyFloat(
-                PixelpartPlugin.PixelpartParticleTypeGetAcceleration(effectRuntimePtr, id));
+            LinearAcceleration = new PixelpartAnimatedPropertyFloat(
+                PixelpartPlugin.PixelpartParticleTypeGetLinearAcceleration(effectRuntimePtr, id));
             RadialAcceleration = new PixelpartAnimatedPropertyFloat(
                 PixelpartPlugin.PixelpartParticleTypeGetRadialAcceleration(effectRuntimePtr, id));
             Weight = new PixelpartAnimatedPropertyFloat(

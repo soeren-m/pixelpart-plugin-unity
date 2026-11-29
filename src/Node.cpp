@@ -22,6 +22,7 @@
 #include <string>
 #include <exception>
 #include <algorithm>
+#include <iterator>
 
 extern "C" {
 UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartFindNode(pixelpart_unity::EffectRuntime* effectRuntime, const pixelpart_unity::char_t* buffer) {
@@ -31,9 +32,9 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartFind
 	}
 
 	std::string name(buffer);
-	for(const auto& node : effectRuntime->effectAsset.effect().sceneGraph()) {
-		if(node->name() == name) {
-			return node->id().value();
+	for(const pixelpart::Node& node : effectRuntime->effectAsset.effect().sceneGraph()) {
+		if(node.name() == name) {
+			return node.id().value();
 		}
 	}
 
@@ -45,19 +46,15 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartFind
 		pixelpart_unity::lastError = pixelpart_unity::invalidEffectRuntimeError;
 		return pixelpart::id_t::nullValue;
 	}
-	else if(nodeIndex < 0) {
+	else if(nodeIndex < 0 || nodeIndex >= effectRuntime->effectAsset.effect().sceneGraph().count()) {
 		pixelpart_unity::lastError = pixelpart_unity::invalidArgumentError;
 		return pixelpart::id_t::nullValue;
 	}
 
-	try {
-		return effectRuntime->effectAsset.effect().sceneGraph().atIndex(static_cast<std::uint32_t>(nodeIndex)).id().value();
-	}
-	catch(const std::exception& e) {
-		pixelpart_unity::lastError = std::string(e.what());
-	}
+	auto it = effectRuntime->effectAsset.effect().sceneGraph().begin();
+	std::advance(it, nodeIndex);
 
-	return pixelpart::id_t::nullValue;
+	return it->id().value();
 }
 
 UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartNodeExists(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::uint_t nodeId) {

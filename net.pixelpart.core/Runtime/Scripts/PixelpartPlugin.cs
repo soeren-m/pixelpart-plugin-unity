@@ -427,7 +427,7 @@ namespace Pixelpart
         [DllImport(pluginName)]
         public static extern IntPtr PixelpartParticleTypeGetRotationBySpeed(IntPtr effectRuntime, uint particleTypeId);
         [DllImport(pluginName)]
-        public static extern IntPtr PixelpartParticleTypeGetAcceleration(IntPtr effectRuntime, uint particleTypeId);
+        public static extern IntPtr PixelpartParticleTypeGetLinearAcceleration(IntPtr effectRuntime, uint particleTypeId);
         [DllImport(pluginName)]
         public static extern IntPtr PixelpartParticleTypeGetRadialAcceleration(IntPtr effectRuntime, uint particleTypeId);
         [DllImport(pluginName)]

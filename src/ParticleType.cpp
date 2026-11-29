@@ -11,6 +11,7 @@
 #include <string>
 #include <exception>
 #include <algorithm>
+#include <iterator>
 
 extern "C" {
 UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartFindParticleType(pixelpart_unity::EffectRuntime* effectRuntime, const pixelpart_unity::char_t* buffer) {
@@ -43,7 +44,10 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartFind
 		return pixelpart::id_t::nullValue;
 	}
 
-	return effectRuntime->effectAsset.effect().particleTypes().atIndex(static_cast<std::uint32_t>(particleTypeIndex)).id().value();
+	auto it = effectRuntime->effectAsset.effect().particleTypes().begin();
+	std::advance(it, particleTypeIndex);
+
+	return it->id().value();
 }
 
 UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartParticleTypeExists(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::uint_t particleTypeId) {
@@ -61,12 +65,16 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 		return -1;
 	}
 
-	auto particleTypeIndex = effectRuntime->effectAsset.effect().particleTypes().indexOf(particleTypeId);
-	if(!particleTypeIndex) {
-		return -1;
+	pixelpart_unity::int_t index = 0;
+	for(const pixelpart::ParticleType& particleType : effectRuntime->effectAsset.effect().particleTypes()) {
+		if(particleType.id() == particleTypeId) {
+			return index;
+		}
+
+		index++;
 	}
 
-	return static_cast<pixelpart_unity::int_t>(particleTypeIndex.value());
+	return -1;
 }
 
 UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartParticleTypeGetParentId(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::uint_t particleTypeId) {
@@ -897,7 +905,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float3_t>* UNITY_I
 	return nullptr;
 }
 
-UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_INTERFACE_API PixelpartParticleTypeGetAcceleration(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::uint_t particleTypeId) {
+UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_INTERFACE_API PixelpartParticleTypeGetLinearAcceleration(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::uint_t particleTypeId) {
 	if(!effectRuntime) {
 		pixelpart_unity::lastError = pixelpart_unity::invalidEffectRuntimeError;
 		return nullptr;
@@ -907,7 +915,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 		pixelpart::ParticleType& particleType =
 			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
 
-		return &particleType.acceleration();
+		return &particleType.linearAcceleration();
 	}
 	catch(const std::exception& e) {
 		pixelpart_unity::lastError = std::string(e.what());

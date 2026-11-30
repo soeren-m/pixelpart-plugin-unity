@@ -286,8 +286,8 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartGetMeshResourceVertexDa
 
 		for(std::size_t i = 0; i < meshFaces.size(); i += 3) {
 			triangles[i + 0] = static_cast<pixelpart_unity::int_t>(meshFaces[i + 0]);
-			triangles[i + 1] = static_cast<pixelpart_unity::int_t>(meshFaces[i + 1]);
-			triangles[i + 2] = static_cast<pixelpart_unity::int_t>(meshFaces[i + 2]);
+			triangles[i + 1] = static_cast<pixelpart_unity::int_t>(meshFaces[i + 2]);
+			triangles[i + 2] = static_cast<pixelpart_unity::int_t>(meshFaces[i + 1]);
 		}
 
 		for(std::size_t i = 0; i < meshPositions.size(); i++) {

@@ -45,6 +45,11 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartConstructParticleGeomet
 			return;
 		}
 
+		cameraPosition.z = -cameraPosition.z;
+		cameraForward.z = -cameraForward.z;
+		cameraRight.z = -cameraRight.z;
+		cameraUp.z = -cameraUp.z;
+
 		pixelpart::EffectRuntimeContext runtimeContext = effectRuntime->effectEngine->context();
 		pixelpart::SceneContext sceneContext;
 		sceneContext.effectScale = pixelpart_unity::fromUnity(effectScale);
@@ -88,13 +93,16 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartGene
 			pixelpart::id_t(particleEmitterId), pixelpart::id_t(particleTypeId));
 
 		const pixelpart::Effect& effect = effectRuntime->effectAsset.effect();
-		const pixelpart::ParticleType& particleType = effect.particleTypes().at(emissionPair.typeId);
 
 		const pixelpart::ParticleCollection* particleCollection =
 			effectRuntime->effectEngine->state().particleCollection(emissionPair.emitterId, emissionPair.typeId);
 		if(!particleCollection) {
 			return false;
 		}
+
+		cameraPosition.z = -cameraPosition.z;
+		cameraRight.z = -cameraRight.z;
+		cameraUp.z = -cameraUp.z;
 
 		pixelpart::EffectRuntimeContext runtimeContext = effectRuntime->effectEngine->context();
 		pixelpart::SceneContext sceneContext;
@@ -106,25 +114,33 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartGene
 
 		auto& vertexGenerator = effectRuntime->vertexGenerators.at(emissionPair);
 		vertexGenerator->generateVertexData(pixelpart::VertexDataBufferCollection({
-				reinterpret_cast<std::uint8_t*>(triangles),
-				reinterpret_cast<std::uint8_t*>(vertices),
-				reinterpret_cast<std::uint8_t*>(colors),
-				reinterpret_cast<std::uint8_t*>(normals),
-				reinterpret_cast<std::uint8_t*>(uv0),
-				reinterpret_cast<std::uint8_t*>(uv1),
-				reinterpret_cast<std::uint8_t*>(uv2)
+				reinterpret_cast<unsigned char*>(triangles),
+				reinterpret_cast<unsigned char*>(vertices),
+				reinterpret_cast<unsigned char*>(colors),
+				reinterpret_cast<unsigned char*>(normals),
+				reinterpret_cast<unsigned char*>(uv0),
+				reinterpret_cast<unsigned char*>(uv1),
+				reinterpret_cast<unsigned char*>(uv2)
 			}),
 			particleCollection->readPtr(),
 			particleCollection->count(),
 			runtimeContext, sceneContext);
 
+		const pixelpart::VertexDataBufferDimensions bufferDimensions = effectRuntime->vertexBufferDimensions[emissionPair];
+
 		if(!effect.is3d()) {
-			const pixelpart::VertexDataBufferDimensions bufferDimensions = effectRuntime->vertexBufferDimensions[emissionPair];
 			const float globalZPosition = static_cast<float>(effectRuntime->transform.position().z);
 
-			for(std::uint32_t index = 0; index < bufferDimensions[1]; index++) {
-				vertices[index].z = globalZPosition;
+			for(std::uint32_t i = 0; i < bufferDimensions[1]; i++) {
+				vertices[i].z = globalZPosition;
 			}
+		}
+
+		for(std::uint32_t i = 0; i < bufferDimensions[1]; i++) {
+			vertices[i].z = -vertices[i].z;
+		}
+		for(std::uint32_t i = 0; i < bufferDimensions[1]; i++) {
+			normals[i].z = -normals[i].z;
 		}
 
 		return true;
@@ -148,6 +164,12 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartGene
 		return false;
 	}
 
+	const pixelpart::math::matrix4x4<float> coordinateConversionMatrix(
+		pixelpart::math::vector4<float>(1.0f, 0.0f, 0.0f, 0.0f),
+		pixelpart::math::vector4<float>(0.0f, 1.0f, 0.0f, 0.0f),
+		pixelpart::math::vector4<float>(0.0f, 0.0f, -1.0f, 0.0f),
+		pixelpart::math::vector4<float>(0.0f, 0.0f, 0.0f, 1.0f));
+
 	try {
 		pixelpart::ParticleEmissionPair emissionPair = pixelpart::ParticleEmissionPair(
 			pixelpart::id_t(particleEmitterId), pixelpart::id_t(particleTypeId));
@@ -157,6 +179,11 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartGene
 		if(!particleCollection) {
 			return false;
 		}
+
+		cameraPosition.z = -cameraPosition.z;
+		cameraForward.z = -cameraForward.z;
+		cameraRight.z = -cameraRight.z;
+		cameraUp.z = -cameraUp.z;
 
 		pixelpart::EffectRuntimeContext runtimeContext = effectRuntime->effectEngine->context();
 		pixelpart::SceneContext sceneContext;
@@ -168,15 +195,30 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartGene
 
 		auto& vertexGenerator = effectRuntime->vertexGenerators.at(emissionPair);
 		vertexGenerator->generateVertexData(pixelpart::VertexDataBufferCollection({
-				reinterpret_cast<std::uint8_t*>(transforms),
-				reinterpret_cast<std::uint8_t*>(colors),
-				reinterpret_cast<std::uint8_t*>(velocities),
-				reinterpret_cast<std::uint8_t*>(lives),
-				reinterpret_cast<std::uint8_t*>(ids)
+				reinterpret_cast<unsigned char*>(transforms),
+				reinterpret_cast<unsigned char*>(colors),
+				reinterpret_cast<unsigned char*>(velocities),
+				reinterpret_cast<unsigned char*>(lives),
+				reinterpret_cast<unsigned char*>(ids)
 			}),
 			particleCollection->readPtr(),
 			particleCollection->count(),
 			runtimeContext, sceneContext);
+
+		const pixelpart::VertexDataBufferDimensions bufferDimensions = effectRuntime->vertexBufferDimensions[emissionPair];
+
+		for(std::uint32_t i = 0; i < bufferDimensions[0]; i++) {
+			pixelpart_unity::matrix4x4_t& mat = transforms[i];
+
+			pixelpart::math::matrix4x4<float> matrix(
+				pixelpart::math::vector4<float>(mat.data[0], mat.data[1], mat.data[2], mat.data[3]),
+				pixelpart::math::vector4<float>(mat.data[4], mat.data[5], mat.data[6], mat.data[7]),
+				pixelpart::math::vector4<float>(mat.data[8], mat.data[9], mat.data[10], mat.data[11]),
+				pixelpart::math::vector4<float>(mat.data[12], mat.data[13], mat.data[14], mat.data[15]));
+			matrix = coordinateConversionMatrix * matrix * coordinateConversionMatrix;
+
+			std::memcpy(mat.data, &matrix.columns[0], sizeof(float) * 16);
+		}
 
 		return true;
 	}

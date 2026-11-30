@@ -192,10 +192,19 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartSetEffectTransform(pixe
 		return;
 	}
 
+	const pixelpart::matrix4_t coordinateConversionMatrix(
+		pixelpart::float4_t(1.0, 0.0, 0.0, 0.0),
+		pixelpart::float4_t(0.0, 1.0, 0.0, 0.0),
+		pixelpart::float4_t(0.0, 0.0, -1.0, 0.0),
+		pixelpart::float4_t(0.0, 0.0, 0.0, 1.0));
+
 	pixelpart::math::matrix4x4<float> floatTransformMatrix;
 	std::memcpy(&floatTransformMatrix[0][0], transformMatrix.data, sizeof(float) * 16);
 
-	effectRuntime->transform = pixelpart::Transform(pixelpart::matrix4_t(floatTransformMatrix));
+	effectRuntime->transform = pixelpart::Transform(
+		coordinateConversionMatrix *
+		pixelpart::matrix4_t(floatTransformMatrix) *
+		coordinateConversionMatrix);
 
 	for(pixelpart::Node& node : effectRuntime->effectAsset.effect().sceneGraph()) {
 		if(node.parentId()) {
@@ -228,6 +237,8 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartSelectEffectLodForCamer
 		pixelpart_unity::lastError = pixelpart_unity::invalidEffectRuntimeError;
 		return;
 	}
+
+	cameraPosition.z = -cameraPosition.z;
 
 	std::uint32_t lod = pixelpart::queryEffectLod(
 		effectRuntime->effectAsset.effect(), effectRuntime->effectEngine->context(), pixelpart_unity::fromUnity(cameraPosition));

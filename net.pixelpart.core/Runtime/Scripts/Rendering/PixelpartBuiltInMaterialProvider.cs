@@ -33,17 +33,23 @@ namespace Pixelpart
 
         public PixelpartBuiltInMaterialProvider()
         {
+            AddMaterial("SpriteUnlitOpaque", PixelpartBlendMode.Off, PixelpartLightingMode.Unlit);
             AddMaterial("SpriteUnlitAlpha", PixelpartBlendMode.Alpha, PixelpartLightingMode.Unlit);
             AddMaterial("SpriteUnlitAdditive", PixelpartBlendMode.Additive, PixelpartLightingMode.Unlit);
-            AddMaterial("TrailUnlitAlpha", PixelpartBlendMode.Alpha, PixelpartLightingMode.Unlit);
-            AddMaterial("TrailUnlitAdditive", PixelpartBlendMode.Additive, PixelpartLightingMode.Unlit);
-            AddMaterial("MeshUnlit", PixelpartBlendMode.Off, PixelpartLightingMode.Unlit);
-            AddMaterial("MeshUnlitAlpha", PixelpartBlendMode.Alpha, PixelpartLightingMode.Unlit);
+            AddMaterial("SpriteLitOpaque", PixelpartBlendMode.Off, PixelpartLightingMode.Lit);
             AddMaterial("SpriteLitAlpha", PixelpartBlendMode.Alpha, PixelpartLightingMode.Lit);
             AddMaterial("SpriteLitAdditive", PixelpartBlendMode.Additive, PixelpartLightingMode.Lit);
+
+            AddMaterial("TrailUnlitOpaque", PixelpartBlendMode.Off, PixelpartLightingMode.Unlit);
+            AddMaterial("TrailUnlitAlpha", PixelpartBlendMode.Alpha, PixelpartLightingMode.Unlit);
+            AddMaterial("TrailUnlitAdditive", PixelpartBlendMode.Additive, PixelpartLightingMode.Unlit);
+            AddMaterial("TrailLitOpaque", PixelpartBlendMode.Off, PixelpartLightingMode.Lit);
             AddMaterial("TrailLitAlpha", PixelpartBlendMode.Alpha, PixelpartLightingMode.Lit);
             AddMaterial("TrailLitAdditive", PixelpartBlendMode.Additive, PixelpartLightingMode.Lit);
-            AddMaterial("MeshLit", PixelpartBlendMode.Off, PixelpartLightingMode.Lit);
+
+            AddMaterial("MeshUnlitOpaque", PixelpartBlendMode.Off, PixelpartLightingMode.Unlit);
+            AddMaterial("MeshUnlitAlpha", PixelpartBlendMode.Alpha, PixelpartLightingMode.Unlit);
+            AddMaterial("MeshLitOpaque", PixelpartBlendMode.Off, PixelpartLightingMode.Lit);
             AddMaterial("MeshLitAlpha", PixelpartBlendMode.Alpha, PixelpartLightingMode.Lit);
         }
 

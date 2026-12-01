@@ -46,9 +46,6 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartConstructParticleGeomet
 		}
 
 		cameraPosition.z = -cameraPosition.z;
-		cameraForward.z = -cameraForward.z;
-		cameraRight.z = -cameraRight.z;
-		cameraUp.z = -cameraUp.z;
 
 		pixelpart::EffectRuntimeContext runtimeContext = effectRuntime->effectEngine->context();
 		pixelpart::SceneContext sceneContext;
@@ -101,8 +98,6 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartGene
 		}
 
 		cameraPosition.z = -cameraPosition.z;
-		cameraRight.z = -cameraRight.z;
-		cameraUp.z = -cameraUp.z;
 
 		pixelpart::EffectRuntimeContext runtimeContext = effectRuntime->effectEngine->context();
 		pixelpart::SceneContext sceneContext;
@@ -181,9 +176,6 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartGene
 		}
 
 		cameraPosition.z = -cameraPosition.z;
-		cameraForward.z = -cameraForward.z;
-		cameraRight.z = -cameraRight.z;
-		cameraUp.z = -cameraUp.z;
 
 		pixelpart::EffectRuntimeContext runtimeContext = effectRuntime->effectEngine->context();
 		pixelpart::SceneContext sceneContext;

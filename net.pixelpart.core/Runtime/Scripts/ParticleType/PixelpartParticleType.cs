@@ -71,24 +71,54 @@ namespace Pixelpart
             None = 0,
 
             /// <summary>
+            /// Particles align with the screen plane (3D).
+            /// </summary>
+            ViewDirection = 1,
+
+            /// <summary>
             /// Particles always face the camera (3D).
+            /// The particle orientation does not change when looking around.
             /// </summary>
-            Camera = 1,
+            ViewPosition = 2,
 
             /// <summary>
-            /// Particles align to their own velocity vector.
+            /// Particles align to their velocity vector.
             /// </summary>
-            Motion = 2,
+            Motion = 3,
 
             /// <summary>
-            /// Particles face their emitter.
+            /// Particles rotate towards their emitter.
             /// </summary>
-            Emission = 3,
+            EmissionDirection = 4,
 
             /// <summary>
-            /// Particles copy the rotation of their emitter.
+            /// Particles align on a plane with a normal pointing towards their emitter (3D).
             /// </summary>
-            Emitter = 4
+            EmissionPlane = 5,
+
+            /// <summary>
+            /// Particles mimic the rotation of their emitter.
+            /// </summary>
+            EmitterOrientation = 6,
+
+            /// <summary>
+            /// Particles always face the camera (3D).
+            /// The particle orientation does not change when looking around.
+            /// </summary>
+            [Obsolete("Use ViewPosition instead.")]
+            Camera = ViewPosition,
+
+            /// <summary>
+            /// Particles align on a plane with a normal pointing towards their emitter (3D).
+            /// </summary>
+            [Obsolete("Use EmissionPlane instead.")]
+            Emission = EmissionPlane,
+
+            /// <summary>
+            /// Particles mimic the rotation of their emitter.
+            /// </summary>
+            [Obsolete("Use EmitterOrientation instead.")]
+            Emitter = EmitterOrientation
         }
 
         /// <summary>

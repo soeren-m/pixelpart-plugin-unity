@@ -31,7 +31,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartGetEf
 
 	const pixelpart::EffectEventCollection& events = effectRuntime->effectAsset.effect().events();
 
-	std::vector<pixelpart::id_t> eventIds;
+	std::vector<pixelpart::Id> eventIds;
 	eventIds.reserve(events.size());
 	for(const auto& [eventId, event] : events) {
 		eventIds.push_back(eventId);
@@ -65,7 +65,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartGetIn
 		return 0;
 	}
 
-	for(pixelpart::id_t eventId : effectRuntime->invokedEventIds) {
+	for(pixelpart::Id eventId : effectRuntime->invokedEventIds) {
 		*eventIds = static_cast<pixelpart_unity::uint_t>(eventId.value());
 		eventIds++;
 	}

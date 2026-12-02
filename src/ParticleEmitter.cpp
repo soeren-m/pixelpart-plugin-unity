@@ -19,7 +19,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleEmitterSetShape
 
 	try {
 		pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		emitter.shape(static_cast<pixelpart::ParticleEmitter::Shape>(shape));
 	}
@@ -36,7 +36,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		return static_cast<pixelpart_unity::int_t>(emitter.shape());
 	}
@@ -55,7 +55,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleEmitterAddShape
 
 	try {
 		pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		emitter.path().addPoint(pixelpart_unity::fromUnity(point));
 	}
@@ -76,7 +76,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleEmitterRemoveSh
 
 	try {
 		pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		emitter.path().removePoint(static_cast<std::size_t>(index));
 	}
@@ -97,7 +97,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleEmitterSetShape
 
 	try {
 		pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		emitter.path().setPoint(static_cast<std::size_t>(index), pixelpart_unity::fromUnity(point));
 	}
@@ -114,7 +114,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		return static_cast<pixelpart_unity::int_t>(emitter.path().pointCount());
 	}
@@ -137,7 +137,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::vector3_t UNITY_INTERFACE_API PixelpartP
 
 	try {
 		const pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		return pixelpart_unity::toUnity(emitter.path().point(static_cast<std::size_t>(index)));
 	}
@@ -156,7 +156,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleEmitterSetDistr
 
 	try {
 		pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		emitter.distribution(static_cast<pixelpart::ParticleEmitter::Distribution>(mode));
 	}
@@ -173,7 +173,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		return static_cast<pixelpart_unity::int_t>(emitter.distribution());
 	}
@@ -192,7 +192,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleEmitterSetGridO
 
 	try {
 		pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		emitter.gridOrder(static_cast<pixelpart::ParticleEmitter::GridOrder>(mode));
 	}
@@ -204,12 +204,12 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleEmitterSetGridO
 UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParticleEmitterGetGridOrder(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::uint_t emitterId) {
 	if(!effectRuntime) {
 		pixelpart_unity::lastError = pixelpart_unity::invalidEffectRuntimeError;
-		return static_cast<pixelpart_unity::int_t>(pixelpart::ParticleEmitter::GridOrder::x_y_z);
+		return static_cast<pixelpart_unity::int_t>(pixelpart::ParticleEmitter::GridOrder::xyz);
 	}
 
 	try {
 		const pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		return static_cast<pixelpart_unity::int_t>(emitter.gridOrder());
 	}
@@ -217,7 +217,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 		pixelpart_unity::lastError = std::string(e.what());
 	}
 
-	return static_cast<pixelpart_unity::int_t>(pixelpart::ParticleEmitter::GridOrder::x_y_z);
+	return static_cast<pixelpart_unity::int_t>(pixelpart::ParticleEmitter::GridOrder::xyz);
 }
 
 UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleEmitterSetGridSize(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::uint_t emitterId, pixelpart_unity::int_t x, pixelpart_unity::int_t y, pixelpart_unity::int_t z) {
@@ -228,7 +228,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleEmitterSetGridS
 
 	try {
 		pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		emitter.gridSize(
 			static_cast<pixelpart_unity::uint_t>(std::max(x, 1)),
@@ -248,7 +248,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		return static_cast<pixelpart_unity::int_t>(emitter.gridSizeX());
 	}
@@ -267,7 +267,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		return static_cast<pixelpart_unity::int_t>(emitter.gridSizeY());
 	}
@@ -286,7 +286,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		return static_cast<pixelpart_unity::int_t>(emitter.gridSizeZ());
 	}
@@ -305,7 +305,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleEmitterSetEmiss
 
 	try {
 		pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		emitter.emissionMode(static_cast<pixelpart::ParticleEmitter::EmissionMode>(mode));
 	}
@@ -322,7 +322,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		return static_cast<pixelpart_unity::int_t>(emitter.emissionMode());
 	}
@@ -341,7 +341,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleEmitterSetDirec
 
 	try {
 		pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		emitter.directionMode(static_cast<pixelpart::ParticleEmitter::DirectionMode>(mode));
 	}
@@ -358,7 +358,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		return static_cast<pixelpart_unity::int_t>(emitter.directionMode());
 	}
@@ -377,7 +377,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float3_t>* UNITY_I
 
 	try {
 		pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		return &emitter.direction();
 	}
@@ -396,7 +396,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::ParticleEmitter& emitter =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(emitterId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ParticleEmitter>(pixelpart::Id(emitterId));
 
 		return &emitter.spread();
 	}

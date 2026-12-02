@@ -17,7 +17,7 @@ extern "C" {
 UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartFindParticleType(pixelpart_unity::EffectRuntime* effectRuntime, const pixelpart_unity::char_t* buffer) {
 	if(!effectRuntime) {
 		pixelpart_unity::lastError = pixelpart_unity::invalidEffectRuntimeError;
-		return pixelpart::id_t::nullValue;
+		return pixelpart::Id().value();
 	}
 	else if(!buffer) {
 		pixelpart_unity::lastError = pixelpart_unity::invalidArgumentError;
@@ -31,17 +31,17 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartFind
 		}
 	}
 
-	return pixelpart::id_t::nullValue;
+	return pixelpart::Id().value();
 }
 
 UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartFindParticleTypeByIndex(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::int_t particleTypeIndex) {
 	if(!effectRuntime) {
 		pixelpart_unity::lastError = pixelpart_unity::invalidEffectRuntimeError;
-		return pixelpart::id_t::nullValue;
+		return pixelpart::Id().value();
 	}
 	else if(particleTypeIndex < 0 || particleTypeIndex >= effectRuntime->effectAsset.effect().particleTypes().count()) {
 		pixelpart_unity::lastError = pixelpart_unity::invalidArgumentError;
-		return pixelpart::id_t::nullValue;
+		return pixelpart::Id().value();
 	}
 
 	auto it = effectRuntime->effectAsset.effect().particleTypes().begin();
@@ -56,7 +56,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartPart
 		return false;
 	}
 
-	return effectRuntime->effectAsset.effect().particleTypes().contains(particleTypeId);
+	return effectRuntime->effectAsset.effect().particleTypes().contains(pixelpart::Id(particleTypeId));
 }
 
 UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParticleTypeGetIndex(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::uint_t particleTypeId) {
@@ -67,7 +67,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	pixelpart_unity::int_t index = 0;
 	for(const pixelpart::ParticleType& particleType : effectRuntime->effectAsset.effect().particleTypes()) {
-		if(particleType.id() == particleTypeId) {
+		if(particleType.id().value() == particleTypeId) {
 			return index;
 		}
 
@@ -80,12 +80,12 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartParticleTypeGetParentId(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::uint_t particleTypeId) {
 	if(!effectRuntime) {
 		pixelpart_unity::lastError = pixelpart_unity::invalidEffectRuntimeError;
-		return pixelpart::id_t::nullValue;
+		return pixelpart::Id().value();
 	}
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return particleType.parentId().value();
 	}
@@ -93,7 +93,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartPart
 		pixelpart_unity::lastError = std::string(e.what());
 	}
 
-	return pixelpart::id_t::nullValue;
+	return pixelpart::Id().value();
 }
 
 UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParticleTypeGetName(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::uint_t particleTypeId, pixelpart_unity::char_t* buffer, pixelpart_unity::int_t length) {
@@ -108,7 +108,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(particleTypeId);
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 		if(particleType.name().empty()) {
 			return 0;
 		}
@@ -134,7 +134,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleTypeSetSimulati
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		particleType.simulationSpace(static_cast<pixelpart::ParticleSimulationSpace>(space));
 	}
@@ -151,7 +151,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return static_cast<pixelpart_unity::int_t>(particleType.simulationSpace());
 	}
@@ -170,7 +170,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleTypeSetRotation
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		particleType.rotationMode(static_cast<pixelpart::RotationMode>(mode));
 	}
@@ -187,7 +187,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return static_cast<pixelpart_unity::int_t>(particleType.rotationMode());
 	}
@@ -206,7 +206,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleTypeSetAlignmen
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		particleType.alignmentMode(static_cast<pixelpart::AlignmentMode>(mode));
 	}
@@ -223,7 +223,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return static_cast<pixelpart_unity::int_t>(particleType.alignmentMode());
 	}
@@ -242,7 +242,7 @@ UNITY_INTERFACE_EXPORT pixelpart::StaticProperty<pixelpart::float3_t>* UNITY_INT
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.pivot();
 	}
@@ -261,7 +261,7 @@ UNITY_INTERFACE_EXPORT pixelpart::StaticProperty<pixelpart::float_t>* UNITY_INTE
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.motionPathForce();
 	}
@@ -280,7 +280,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleTypeSetVisible(
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		particleType.visible(visible);
 	}
@@ -297,7 +297,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartPart
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return particleType.visible();
 	}
@@ -316,7 +316,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartPart
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return particleType.visibleAtLod(effectRuntime->effectEngine->context().lod());
 	}
@@ -335,7 +335,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleTypeSetLayer(pi
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		particleType.layer(static_cast<std::uint32_t>(std::max(layer, static_cast<pixelpart_unity::int_t>(0))));
 	}
@@ -352,7 +352,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return static_cast<pixelpart_unity::int_t>(particleType.layer());
 	}
@@ -374,7 +374,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 	}
 
 	try {
-		const pixelpart::ParticleType& particleType = effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+		const pixelpart::ParticleType& particleType = effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 		if(particleType.materialInstance().materialId().empty()) {
 			return 0;
 		}
@@ -400,7 +400,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartPart
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return particleType.materialInstance().builtInMaterial();
 	}
@@ -419,7 +419,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return static_cast<pixelpart_unity::int_t>(particleType.materialInstance().materialParameters().size());
 	}
@@ -438,7 +438,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartParticleTypeGetMaterial
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		std::size_t parameterIndex = 0;
 		for(const auto& parameterEntry : particleType.materialInstance().materialParameters()) {
@@ -458,7 +458,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return static_cast<pixelpart_unity::int_t>(particleType.materialInstance().materialParameters().at(parameterId).type());
 	}
@@ -477,7 +477,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartPart
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return particleType.materialInstance().materialParameters().at(parameterId).valueBool();
 	}
@@ -496,7 +496,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return pixelpart_unity::toUnity(particleType.materialInstance().materialParameters().at(parameterId).valueInt());
 	}
@@ -515,7 +515,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::float_t UNITY_INTERFACE_API PixelpartPar
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return pixelpart_unity::toUnity(particleType.materialInstance().materialParameters().at(parameterId).valueFloat());
 	}
@@ -534,7 +534,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::vector2_t UNITY_INTERFACE_API PixelpartP
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return pixelpart_unity::toUnity(particleType.materialInstance().materialParameters().at(parameterId).valueFloat2());
 	}
@@ -553,7 +553,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::vector3_t UNITY_INTERFACE_API PixelpartP
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return pixelpart_unity::toUnity(particleType.materialInstance().materialParameters().at(parameterId).valueFloat3());
 	}
@@ -572,7 +572,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::vector4_t UNITY_INTERFACE_API PixelpartP
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return pixelpart_unity::toUnity(particleType.materialInstance().materialParameters().at(parameterId).valueFloat4());
 	}
@@ -595,7 +595,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		std::string resourceId = particleType.materialInstance().materialParameters().at(parameterId).valueResourceId();
 
@@ -620,7 +620,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return static_cast<pixelpart_unity::int_t>(particleType.renderer());
 	}
@@ -643,7 +643,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartParti
 
 	try {
 		const pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		std::size_t size = std::min(particleType.meshRendererSettings().meshResourceId.size(), static_cast<std::size_t>(length) - 1);
 		std::memcpy(buffer, particleType.meshRendererSettings().meshResourceId.c_str(), size);
@@ -666,7 +666,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.count();
 	}
@@ -685,7 +685,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.lifespan();
 	}
@@ -704,7 +704,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.initialSize();
 	}
@@ -723,7 +723,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float3_t>* UNITY_I
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.initialRotation();
 	}
@@ -742,7 +742,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.initialVelocity();
 	}
@@ -761,7 +761,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.inheritedVelocity();
 	}
@@ -780,7 +780,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.initialOpacity();
 	}
@@ -799,7 +799,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float3_t>* UNITY_I
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.motionPath();
 	}
@@ -818,7 +818,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float3_t>* UNITY_I
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.size();
 	}
@@ -837,7 +837,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float3_t>* UNITY_I
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.stretch();
 	}
@@ -856,7 +856,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.physicalSize();
 	}
@@ -875,7 +875,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float3_t>* UNITY_I
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.rotation();
 	}
@@ -894,7 +894,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float3_t>* UNITY_I
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.rotationBySpeed();
 	}
@@ -913,7 +913,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.linearAcceleration();
 	}
@@ -932,7 +932,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.radialAcceleration();
 	}
@@ -951,7 +951,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.weight();
 	}
@@ -970,7 +970,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.bounce();
 	}
@@ -989,7 +989,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.friction();
 	}
@@ -1008,7 +1008,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float4_t>* UNITY_I
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.color();
 	}
@@ -1027,7 +1027,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.opacity();
 	}
@@ -1046,7 +1046,7 @@ UNITY_INTERFACE_EXPORT pixelpart::StaticProperty<pixelpart::float_t>* UNITY_INTE
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.lifespanVariance();
 	}
@@ -1065,7 +1065,7 @@ UNITY_INTERFACE_EXPORT pixelpart::StaticProperty<pixelpart::float_t>* UNITY_INTE
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.sizeVariance();
 	}
@@ -1084,7 +1084,7 @@ UNITY_INTERFACE_EXPORT pixelpart::StaticProperty<pixelpart::float3_t>* UNITY_INT
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.rotationVariance();
 	}
@@ -1103,7 +1103,7 @@ UNITY_INTERFACE_EXPORT pixelpart::StaticProperty<pixelpart::float3_t>* UNITY_INT
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.angularVelocityVariance();
 	}
@@ -1122,7 +1122,7 @@ UNITY_INTERFACE_EXPORT pixelpart::StaticProperty<pixelpart::float_t>* UNITY_INTE
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.velocityVariance();
 	}
@@ -1141,7 +1141,7 @@ UNITY_INTERFACE_EXPORT pixelpart::StaticProperty<pixelpart::float4_t>* UNITY_INT
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.colorVariance();
 	}
@@ -1160,7 +1160,7 @@ UNITY_INTERFACE_EXPORT pixelpart::StaticProperty<pixelpart::float_t>* UNITY_INTE
 
 	try {
 		pixelpart::ParticleType& particleType =
-			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::id_t(particleTypeId));
+			effectRuntime->effectAsset.effect().particleTypes().at(pixelpart::Id(particleTypeId));
 
 		return &particleType.opacityVariance();
 	}

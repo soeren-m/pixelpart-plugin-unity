@@ -2,6 +2,7 @@
 #include "Error.h"
 #include "EffectRuntime.h"
 #include "pixelpart-runtime/types/Types.h"
+#include "pixelpart-runtime/types/Id.h"
 #include "pixelpart-runtime/effect/StaticProperty.h"
 #include "pixelpart-runtime/effect/AnimatedProperty.h"
 #include "pixelpart-runtime/effect/Collider.h"
@@ -19,7 +20,7 @@ UNITY_INTERFACE_EXPORT pixelpart::StaticProperty<bool>* UNITY_INTERFACE_API Pixe
 
 	try {
 		pixelpart::Collider& collider =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::Collider>(colliderId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::Collider>(pixelpart::Id(colliderId));
 
 		return &collider.killOnContact();
 	}
@@ -38,7 +39,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::Collider& collider =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::Collider>(colliderId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::Collider>(pixelpart::Id(colliderId));
 
 		return &collider.bounce();
 	}
@@ -57,7 +58,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::Collider& collider =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::Collider>(colliderId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::Collider>(pixelpart::Id(colliderId));
 
 		return &collider.friction();
 	}
@@ -76,7 +77,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartLineColliderAddPoint(pi
 
 	try {
 		pixelpart::LineCollider& collider =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LineCollider>(colliderId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LineCollider>(pixelpart::Id(colliderId));
 
 		collider.points().push_back(pixelpart_unity::fromUnity(point));
 	}
@@ -97,7 +98,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartLineColliderSetPoint(pi
 
 	try {
 		pixelpart::LineCollider& collider =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LineCollider>(colliderId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LineCollider>(pixelpart::Id(colliderId));
 
 		collider.points().at(static_cast<std::size_t>(index)) = pixelpart_unity::fromUnity(point);
 	}
@@ -118,7 +119,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartLineColliderRemovePoint
 
 	try {
 		pixelpart::LineCollider& collider =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LineCollider>(colliderId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LineCollider>(pixelpart::Id(colliderId));
 
 		collider.points().erase(collider.points().begin() + static_cast<std::size_t>(index));
 	}
@@ -139,7 +140,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::vector3_t UNITY_INTERFACE_API PixelpartL
 
 	try {
 		pixelpart::LineCollider& collider =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LineCollider>(colliderId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LineCollider>(pixelpart::Id(colliderId));
 
 		return pixelpart_unity::toUnity(collider.points().at(static_cast<std::size_t>(index)));
 	}
@@ -158,7 +159,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartLineC
 
 	try {
 		pixelpart::LineCollider& collider =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LineCollider>(colliderId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LineCollider>(pixelpart::Id(colliderId));
 
 		return static_cast<pixelpart_unity::int_t>(collider.points().size());
 	}

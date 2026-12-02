@@ -2,6 +2,7 @@
 #include "Error.h"
 #include "EffectRuntime.h"
 #include "pixelpart-runtime/types/Types.h"
+#include "pixelpart-runtime/types/Id.h"
 #include "pixelpart-runtime/effect/AnimatedProperty.h"
 #include "pixelpart-runtime/effect/LightSource.h"
 #include "pixelpart-runtime/effect/SpotLightSource.h"
@@ -17,7 +18,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::LightSource& lightSource =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LightSource>(lightSourceId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LightSource>(pixelpart::Id(lightSourceId));
 
 		return &lightSource.attenuation();
 	}
@@ -36,7 +37,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float4_t>* UNITY_I
 
 	try {
 		pixelpart::LightSource& lightSource =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LightSource>(lightSourceId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LightSource>(pixelpart::Id(lightSourceId));
 
 		return &lightSource.color();
 	}
@@ -55,7 +56,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::LightSource& lightSource =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LightSource>(lightSourceId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::LightSource>(pixelpart::Id(lightSourceId));
 
 		return &lightSource.intensity();
 	}
@@ -74,7 +75,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::SpotLightSource& lightSource =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::SpotLightSource>(lightSourceId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::SpotLightSource>(pixelpart::Id(lightSourceId));
 
 		return &lightSource.spotAngle();
 	}
@@ -93,7 +94,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::SpotLightSource& lightSource =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::SpotLightSource>(lightSourceId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::SpotLightSource>(pixelpart::Id(lightSourceId));
 
 		return &lightSource.spotAngleAttenuation();
 	}

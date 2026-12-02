@@ -37,7 +37,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartConstructParticleGeomet
 
 	try {
 		pixelpart::ParticleEmissionPair emissionPair = pixelpart::ParticleEmissionPair(
-			pixelpart::id_t(particleEmitterId), pixelpart::id_t(particleTypeId));
+			pixelpart::Id(particleEmitterId), pixelpart::Id(particleTypeId));
 
 		const pixelpart::ParticleCollection* particleCollection = effectRuntime->effectEngine->state().particleCollection(
 			emissionPair.emitterId, emissionPair.typeId);
@@ -87,7 +87,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartGene
 
 	try {
 		pixelpart::ParticleEmissionPair emissionPair = pixelpart::ParticleEmissionPair(
-			pixelpart::id_t(particleEmitterId), pixelpart::id_t(particleTypeId));
+			pixelpart::Id(particleEmitterId), pixelpart::Id(particleTypeId));
 
 		const pixelpart::Effect& effect = effectRuntime->effectAsset.effect();
 
@@ -159,15 +159,15 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartGene
 		return false;
 	}
 
-	const pixelpart::math::matrix4x4<float> coordinateConversionMatrix(
-		pixelpart::math::vector4<float>(1.0f, 0.0f, 0.0f, 0.0f),
-		pixelpart::math::vector4<float>(0.0f, 1.0f, 0.0f, 0.0f),
-		pixelpart::math::vector4<float>(0.0f, 0.0f, -1.0f, 0.0f),
-		pixelpart::math::vector4<float>(0.0f, 0.0f, 0.0f, 1.0f));
+	const pixelpart::math::Matrix4x4<float> coordinateConversionMatrix(
+		pixelpart::math::Vector4<float>(1.0f, 0.0f, 0.0f, 0.0f),
+		pixelpart::math::Vector4<float>(0.0f, 1.0f, 0.0f, 0.0f),
+		pixelpart::math::Vector4<float>(0.0f, 0.0f, -1.0f, 0.0f),
+		pixelpart::math::Vector4<float>(0.0f, 0.0f, 0.0f, 1.0f));
 
 	try {
 		pixelpart::ParticleEmissionPair emissionPair = pixelpart::ParticleEmissionPair(
-			pixelpart::id_t(particleEmitterId), pixelpart::id_t(particleTypeId));
+			pixelpart::Id(particleEmitterId), pixelpart::Id(particleTypeId));
 
 		const pixelpart::ParticleCollection* particleCollection =
 			effectRuntime->effectEngine->state().particleCollection(emissionPair.emitterId, emissionPair.typeId);
@@ -202,11 +202,11 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartGene
 		for(std::uint32_t i = 0; i < bufferDimensions[0]; i++) {
 			pixelpart_unity::matrix4x4_t& mat = transforms[i];
 
-			pixelpart::math::matrix4x4<float> matrix(
-				pixelpart::math::vector4<float>(mat.data[0], mat.data[1], mat.data[2], mat.data[3]),
-				pixelpart::math::vector4<float>(mat.data[4], mat.data[5], mat.data[6], mat.data[7]),
-				pixelpart::math::vector4<float>(mat.data[8], mat.data[9], mat.data[10], mat.data[11]),
-				pixelpart::math::vector4<float>(mat.data[12], mat.data[13], mat.data[14], mat.data[15]));
+			pixelpart::math::Matrix4x4<float> matrix(
+				pixelpart::math::Vector4<float>(mat.data[0], mat.data[1], mat.data[2], mat.data[3]),
+				pixelpart::math::Vector4<float>(mat.data[4], mat.data[5], mat.data[6], mat.data[7]),
+				pixelpart::math::Vector4<float>(mat.data[8], mat.data[9], mat.data[10], mat.data[11]),
+				pixelpart::math::Vector4<float>(mat.data[12], mat.data[13], mat.data[14], mat.data[15]));
 			matrix = coordinateConversionMatrix * matrix * coordinateConversionMatrix;
 
 			std::memcpy(mat.data, &matrix.columns[0], sizeof(float) * 16);

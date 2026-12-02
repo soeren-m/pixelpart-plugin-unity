@@ -2,6 +2,7 @@
 #include "Error.h"
 #include "EffectRuntime.h"
 #include "pixelpart-runtime/types/Types.h"
+#include "pixelpart-runtime/types/Id.h"
 #include "pixelpart-runtime/effect/StaticProperty.h"
 #include "pixelpart-runtime/effect/AnimatedProperty.h"
 #include "pixelpart-runtime/effect/ForceField.h"
@@ -24,7 +25,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartForceFieldSetInfinite(p
 
 	try {
 		pixelpart::ForceField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ForceField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ForceField>(pixelpart::Id(forceFieldId));
 
 		forceField.infinite(mode);
 	}
@@ -43,7 +44,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartForc
 
 	try {
 		const pixelpart::ForceField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ForceField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ForceField>(pixelpart::Id(forceFieldId));
 
 		return forceField.infinite();
 	}
@@ -62,7 +63,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::ForceField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ForceField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::ForceField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.strength();
 	}
@@ -81,7 +82,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::AttractionField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AttractionField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AttractionField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.falloffPower();
 	}
@@ -100,7 +101,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float3_t>* UNITY_I
 
 	try {
 		pixelpart::AccelerationField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AccelerationField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AccelerationField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.accelerationDirection();
 	}
@@ -119,7 +120,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::AccelerationField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AccelerationField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AccelerationField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.accelerationDirectionVariance();
 	}
@@ -138,7 +139,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::AccelerationField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AccelerationField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AccelerationField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.accelerationStrengthVariance();
 	}
@@ -157,7 +158,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartAccelerationFieldSetAcc
 
 	try {
 		pixelpart::AccelerationField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AccelerationField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AccelerationField>(pixelpart::Id(forceFieldId));
 
 		x = std::max(x, 1);
 		y = std::max(y, 1);
@@ -179,7 +180,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartAccel
 
 	try {
 		const pixelpart::AccelerationField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AccelerationField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AccelerationField>(pixelpart::Id(forceFieldId));
 
 		return forceField.accelerationGridSizeX();
 	}
@@ -198,7 +199,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartAccel
 
 	try {
 		const pixelpart::AccelerationField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AccelerationField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AccelerationField>(pixelpart::Id(forceFieldId));
 
 		return forceField.accelerationGridSizeY();
 	}
@@ -217,7 +218,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartAccel
 
 	try {
 		const pixelpart::AccelerationField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AccelerationField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::AccelerationField>(pixelpart::Id(forceFieldId));
 
 		return forceField.accelerationGridSizeZ();
 	}
@@ -236,7 +237,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartVectorFieldSetVectorFie
 
 	try {
 		pixelpart::VectorField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::VectorField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::VectorField>(pixelpart::Id(forceFieldId));
 
 		forceField.vectorFieldFilter(static_cast<pixelpart::VectorField::Filter>(filter));
 	}
@@ -253,7 +254,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartVecto
 
 	try {
 		const pixelpart::VectorField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::VectorField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::VectorField>(pixelpart::Id(forceFieldId));
 
 		return static_cast<pixelpart_unity::int_t>(forceField.vectorFieldFilter());
 	}
@@ -272,7 +273,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::VectorField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::VectorField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::VectorField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.tightness();
 	}
@@ -291,7 +292,7 @@ UNITY_INTERFACE_EXPORT pixelpart::StaticProperty<pixelpart::int_t>* UNITY_INTERF
 
 	try {
 		pixelpart::NoiseField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.noiseOctaves();
 	}
@@ -310,7 +311,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::NoiseField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.noiseFrequency();
 	}
@@ -329,7 +330,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::NoiseField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.noisePersistence();
 	}
@@ -348,7 +349,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::NoiseField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.noiseLacunarity();
 	}
@@ -367,7 +368,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartNoiseFieldSetNoiseAnima
 
 	try {
 		pixelpart::NoiseField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(pixelpart::Id(forceFieldId));
 
 		forceField.noiseAnimated(animated);
 	}
@@ -384,7 +385,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartNois
 
 	try {
 		const pixelpart::NoiseField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(pixelpart::Id(forceFieldId));
 
 		return forceField.noiseAnimated();
 	}
@@ -403,7 +404,7 @@ UNITY_INTERFACE_EXPORT pixelpart::StaticProperty<pixelpart::float_t>* UNITY_INTE
 
 	try {
 		pixelpart::NoiseField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.noiseAnimationTimeScale();
 	}
@@ -422,7 +423,7 @@ UNITY_INTERFACE_EXPORT pixelpart::StaticProperty<pixelpart::float_t>* UNITY_INTE
 
 	try {
 		pixelpart::NoiseField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::NoiseField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.noiseAnimationTimeBase();
 	}
@@ -441,7 +442,7 @@ UNITY_INTERFACE_EXPORT pixelpart::StaticProperty<pixelpart::float_t>* UNITY_INTE
 
 	try {
 		pixelpart::DragField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::DragField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::DragField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.velocityInfluence();
 	}
@@ -460,7 +461,7 @@ UNITY_INTERFACE_EXPORT pixelpart::StaticProperty<pixelpart::float_t>* UNITY_INTE
 
 	try {
 		pixelpart::DragField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::DragField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::DragField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.sizeInfluence();
 	}
@@ -479,7 +480,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::VortexField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::VortexField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::VortexField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.tangentialStrength();
 	}
@@ -498,7 +499,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float_t>* UNITY_IN
 
 	try {
 		pixelpart::VortexField& forceField =
-			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::VortexField>(forceFieldId);
+			effectRuntime->effectAsset.effect().sceneGraph().at<pixelpart::VortexField>(pixelpart::Id(forceFieldId));
 
 		return &forceField.radialStrength();
 	}

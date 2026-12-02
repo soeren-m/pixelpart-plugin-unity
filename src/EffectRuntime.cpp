@@ -126,23 +126,23 @@ UNITY_INTERFACE_EXPORT void* UNITY_INTERFACE_API PixelpartCreateEffect(pixelpart
 		effectRuntime->effectAsset.effect().applyInputs();
 
 		pixelpart::VertexFormat vertexBasedVertexFormat({
-				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::index, pixelpart::VertexDataGenerationMode::vertex, pixelpart::VertexDataType::type_int32, 0, 0, sizeof(int32_t)),
-				pixelpart::VertexAttribute(effectRuntime->effectAsset.effect().is3d() ? pixelpart::VertexAttributeUsage::position3d : pixelpart::VertexAttributeUsage::position2d, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::type_float, 1, 0, sizeof(float) * 3),
-				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::color, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::type_float, 2, 0, sizeof(float) * 4),
-				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::normal, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::type_float, 3, 0, sizeof(float) * 3),
-				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::texture_coord, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::type_float, 4, 0, sizeof(float) * 2),
-				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::velocity3d, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::type_float, 5, 0, sizeof(float) * 4),
-				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::life, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::type_float, 6, 0, sizeof(float) * 4),
-				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::id, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::type_float, 6, sizeof(float), sizeof(float) * 4)
+				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::index, pixelpart::VertexDataGenerationMode::vertex, pixelpart::VertexDataType::typeInt32, 0, 0, sizeof(int32_t)),
+				pixelpart::VertexAttribute(effectRuntime->effectAsset.effect().is3d() ? pixelpart::VertexAttributeUsage::position3d : pixelpart::VertexAttributeUsage::position2d, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::typeFloat, 1, 0, sizeof(float) * 3),
+				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::color, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::typeFloat, 2, 0, sizeof(float) * 4),
+				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::normal, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::typeFloat, 3, 0, sizeof(float) * 3),
+				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::textureCoord, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::typeFloat, 4, 0, sizeof(float) * 2),
+				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::velocity3d, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::typeFloat, 5, 0, sizeof(float) * 4),
+				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::life, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::typeFloat, 6, 0, sizeof(float) * 4),
+				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::id, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::typeFloat, 6, sizeof(float), sizeof(float) * 4)
 			},
 			pixelpart::VertexWindingOrder::cw);
 
 		pixelpart::VertexFormat instancingVertexFormat({
-				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::matrix4x4_column_major, pixelpart::VertexDataGenerationMode::instance, pixelpart::VertexDataType::type_float, 0, 0, sizeof(float) * 16),
-				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::color, pixelpart::VertexDataGenerationMode::instance, pixelpart::VertexDataType::type_float, 1, 0, sizeof(float) * 4),
-				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::velocity3d, pixelpart::VertexDataGenerationMode::instance, pixelpart::VertexDataType::type_float, 2, 0, sizeof(float) * 4),
-				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::life, pixelpart::VertexDataGenerationMode::instance, pixelpart::VertexDataType::type_float, 3, 0, sizeof(float)),
-				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::id, pixelpart::VertexDataGenerationMode::instance, pixelpart::VertexDataType::type_float, 4, 0, sizeof(float))
+				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::matrix4x4ColumnMajor, pixelpart::VertexDataGenerationMode::instance, pixelpart::VertexDataType::typeFloat, 0, 0, sizeof(float) * 16),
+				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::color, pixelpart::VertexDataGenerationMode::instance, pixelpart::VertexDataType::typeFloat, 1, 0, sizeof(float) * 4),
+				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::velocity3d, pixelpart::VertexDataGenerationMode::instance, pixelpart::VertexDataType::typeFloat, 2, 0, sizeof(float) * 4),
+				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::life, pixelpart::VertexDataGenerationMode::instance, pixelpart::VertexDataType::typeFloat, 3, 0, sizeof(float)),
+				pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::id, pixelpart::VertexDataGenerationMode::instance, pixelpart::VertexDataType::typeFloat, 4, 0, sizeof(float))
 			},
 			pixelpart::VertexWindingOrder::cw);
 
@@ -198,7 +198,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartSetEffectTransform(pixe
 		pixelpart::float4_t(0.0, 0.0, -1.0, 0.0),
 		pixelpart::float4_t(0.0, 0.0, 0.0, 1.0));
 
-	pixelpart::math::matrix4x4<float> floatTransformMatrix;
+	pixelpart::math::Matrix4x4<float> floatTransformMatrix;
 	std::memcpy(&floatTransformMatrix[0][0], transformMatrix.data, sizeof(float) * 16);
 
 	effectRuntime->transform = pixelpart::Transform(
@@ -267,7 +267,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartAdvanceEffect(pixelpart
 		effectRuntime->simulationTime -= pixelpart_unity::fromUnity(timeStep);
 		effectRuntime->effectEngine->advance(pixelpart_unity::fromUnity(timeStep));
 
-		for(pixelpart::id_t eventId : effectRuntime->effectEngine->context().invokedEvents()) {
+		for(pixelpart::Id eventId : effectRuntime->effectEngine->context().invokedEvents()) {
 			effectRuntime->invokedEventIds.push_back(eventId);
 		}
 
@@ -387,8 +387,8 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartGetE
 	}
 
 	const pixelpart::ParticleCollection* particleCollection = effectRuntime->effectEngine->state().particleCollection(
-		pixelpart::id_t(particleEmitterId),
-		pixelpart::id_t(particleTypeId));
+		pixelpart::Id(particleEmitterId),
+		pixelpart::Id(particleTypeId));
 
 	return particleCollection->count();
 }
@@ -405,8 +405,8 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartSpawnParticles(pixelpar
 
 	effectRuntime->effectEngine->generateParticles(
 		static_cast<std::uint32_t>(count),
-		pixelpart::id_t(particleEmitterId),
-		pixelpart::id_t(particleTypeId),
+		pixelpart::Id(particleEmitterId),
+		pixelpart::Id(particleTypeId),
 		pixelpart::EffectRuntimeContext());
 }
 }

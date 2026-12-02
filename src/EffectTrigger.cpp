@@ -1,6 +1,7 @@
 #include "Common.h"
 #include "Error.h"
 #include "EffectRuntime.h"
+#include "pixelpart-runtime/types/Id.h"
 #include "pixelpart-runtime/effect/EffectTrigger.h"
 #include "pixelpart-runtime/effect/EffectTriggerCollection.h"
 #include <cstring>
@@ -30,7 +31,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartGetEf
 
 	const pixelpart::EffectTriggerCollection& triggers = effectRuntime->effectAsset.effect().triggers();
 
-	std::vector<pixelpart::id_t> triggerIds;
+	std::vector<pixelpart::Id> triggerIds;
 	triggerIds.reserve(triggers.size());
 	for(const auto& entry : triggers) {
 		triggerIds.push_back(entry.first);
@@ -64,7 +65,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartActivateEffectTrigger(p
 		return;
 	}
 
-	effectRuntime->effectEngine->activateTrigger(pixelpart::id_t(triggerId));
+	effectRuntime->effectEngine->activateTrigger(pixelpart::Id(triggerId));
 }
 
 UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartIsEffectTriggerActivated(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::uint_t triggerId) {
@@ -73,6 +74,6 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartIsEf
 		return false;
 	}
 
-	return effectRuntime->effectEngine->context().triggerActivated(pixelpart::id_t(triggerId));
+	return effectRuntime->effectEngine->context().triggerActivated(pixelpart::Id(triggerId));
 }
 }

@@ -1,6 +1,7 @@
 #include "Common.h"
 #include "Error.h"
 #include "EffectRuntime.h"
+#include "pixelpart-runtime/types/Id.h"
 #include "pixelpart-runtime/types/VariantValue.h"
 #include "pixelpart-runtime/effect/EffectInput.h"
 #include <cstring>
@@ -30,7 +31,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartGetEf
 
 	const pixelpart::EffectInputCollection& inputs = effectRuntime->effectAsset.effect().inputs();
 
-	std::vector<pixelpart::id_t> inputIds;
+	std::vector<pixelpart::Id> inputIds;
 	inputIds.reserve(inputs.size());
 	for(const auto& entry : inputs) {
 		inputIds.push_back(entry.first);
@@ -66,8 +67,8 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartSetEffectInputBool(pixe
 	}
 
 	try {
-		pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::id_t(inputId));
-		input.value(pixelpart::VariantValue::Bool(value));
+		pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::Id(inputId));
+		input.value(pixelpart::VariantValue::boolValue(value));
 
 		effectRuntime->effectAsset.effect().applyInputs();
 	}
@@ -83,8 +84,8 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartSetEffectInputInt(pixel
 	}
 
 	try {
-		pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::id_t(inputId));
-		input.value(pixelpart::VariantValue::Int(pixelpart_unity::fromUnity(value)));
+		pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::Id(inputId));
+		input.value(pixelpart::VariantValue::intValue(pixelpart_unity::fromUnity(value)));
 
 		effectRuntime->effectAsset.effect().applyInputs();
 	}
@@ -100,8 +101,8 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartSetEffectInputFloat(pix
 	}
 
 	try {
-		pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::id_t(inputId));
-		input.value(pixelpart::VariantValue::Float(pixelpart_unity::fromUnity(value)));
+		pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::Id(inputId));
+		input.value(pixelpart::VariantValue::floatValue(pixelpart_unity::fromUnity(value)));
 
 		effectRuntime->effectAsset.effect().applyInputs();
 	}
@@ -117,8 +118,8 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartSetEffectInputFloat2(pi
 	}
 
 	try {
-		pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::id_t(inputId));
-		input.value(pixelpart::VariantValue::Float2(pixelpart_unity::fromUnity(value)));
+		pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::Id(inputId));
+		input.value(pixelpart::VariantValue::float2Value(pixelpart_unity::fromUnity(value)));
 
 		effectRuntime->effectAsset.effect().applyInputs();
 	}
@@ -134,8 +135,8 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartSetEffectInputFloat3(pi
 	}
 
 	try {
-		pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::id_t(inputId));
-		input.value(pixelpart::VariantValue::Float3(pixelpart_unity::fromUnity(value)));
+		pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::Id(inputId));
+		input.value(pixelpart::VariantValue::float3Value(pixelpart_unity::fromUnity(value)));
 
 		effectRuntime->effectAsset.effect().applyInputs();
 	}
@@ -151,8 +152,8 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartSetEffectInputFloat4(pi
 	}
 
 	try {
-		pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::id_t(inputId));
-		input.value(pixelpart::VariantValue::Float4(pixelpart_unity::fromUnity(value)));
+		pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::Id(inputId));
+		input.value(pixelpart::VariantValue::float4Value(pixelpart_unity::fromUnity(value)));
 
 		effectRuntime->effectAsset.effect().applyInputs();
 	}
@@ -168,9 +169,9 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartGetE
 	}
 
 	try {
-		const pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::id_t(inputId));
+		const pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::Id(inputId));
 
-		return input.value().toBool();
+		return input.value().cast<bool>();
 	}
 	catch(const std::exception& e) {
 		pixelpart_unity::lastError = std::string(e.what());
@@ -186,9 +187,9 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartGetEf
 	}
 
 	try {
-		const pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::id_t(inputId));
+		const pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::Id(inputId));
 
-		return pixelpart_unity::toUnity(input.value().toInt());
+		return pixelpart_unity::toUnity(input.value().cast<pixelpart::int_t>());
 	}
 	catch(const std::exception& e) {
 		pixelpart_unity::lastError = std::string(e.what());
@@ -204,9 +205,9 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::float_t UNITY_INTERFACE_API PixelpartGet
 	}
 
 	try {
-		const pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::id_t(inputId));
+		const pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::Id(inputId));
 
-		return pixelpart_unity::toUnity(input.value().toFloat());
+		return pixelpart_unity::toUnity(input.value().cast<pixelpart::float_t>());
 	}
 	catch(const std::exception& e) {
 		pixelpart_unity::lastError = std::string(e.what());
@@ -222,9 +223,9 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::vector2_t UNITY_INTERFACE_API PixelpartG
 	}
 
 	try {
-		const pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::id_t(inputId));
+		const pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::Id(inputId));
 
-		return pixelpart_unity::toUnity(input.value().toFloat2());
+		return pixelpart_unity::toUnity(input.value().cast<pixelpart::float2_t>());
 	}
 	catch(const std::exception& e) {
 		pixelpart_unity::lastError = std::string(e.what());
@@ -240,9 +241,9 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::vector3_t UNITY_INTERFACE_API PixelpartG
 	}
 
 	try {
-		const pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::id_t(inputId));
+		const pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::Id(inputId));
 
-		return pixelpart_unity::toUnity(input.value().toFloat3());
+		return pixelpart_unity::toUnity(input.value().cast<pixelpart::float3_t>());
 	}
 	catch(const std::exception& e) {
 		pixelpart_unity::lastError = std::string(e.what());
@@ -258,9 +259,9 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::vector4_t UNITY_INTERFACE_API PixelpartG
 	}
 
 	try {
-		const pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::id_t(inputId));
+		const pixelpart::EffectInput& input = effectRuntime->effectAsset.effect().inputs().at(pixelpart::Id(inputId));
 
-		return pixelpart_unity::toUnity(input.value().toFloat4());
+		return pixelpart_unity::toUnity(input.value().cast<pixelpart::float4_t>());
 	}
 	catch(const std::exception& e) {
 		pixelpart_unity::lastError = std::string(e.what());

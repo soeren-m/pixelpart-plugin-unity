@@ -33,7 +33,7 @@ struct EffectRuntime {
 	std::unique_ptr<pixelpart::EffectEngine> effectEngine;
 	pixelpart::Transform transform;
 	pixelpart::float_t simulationTime = 0.0;
-	std::vector<pixelpart::id_t> invokedEventIds;
+	std::vector<pixelpart::Id> invokedEventIds;
 
 	std::unordered_map<pixelpart::ParticleEmissionPair,
 		std::unique_ptr<pixelpart::ParticleVertexGenerator>> vertexGenerators;

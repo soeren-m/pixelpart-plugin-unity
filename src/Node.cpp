@@ -28,7 +28,7 @@ extern "C" {
 UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartFindNode(pixelpart_unity::EffectRuntime* effectRuntime, const pixelpart_unity::char_t* buffer) {
 	if(!effectRuntime) {
 		pixelpart_unity::lastError = pixelpart_unity::invalidEffectRuntimeError;
-		return pixelpart::id_t::nullValue;
+		return pixelpart::Id().value();
 	}
 
 	std::string name(buffer);
@@ -38,17 +38,17 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartFind
 		}
 	}
 
-	return pixelpart::id_t::nullValue;
+	return pixelpart::Id().value();
 }
 
 UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartFindNodeByIndex(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::int_t nodeIndex) {
 	if(!effectRuntime) {
 		pixelpart_unity::lastError = pixelpart_unity::invalidEffectRuntimeError;
-		return pixelpart::id_t::nullValue;
+		return pixelpart::Id().value();
 	}
 	else if(nodeIndex < 0 || nodeIndex >= effectRuntime->effectAsset.effect().sceneGraph().count()) {
 		pixelpart_unity::lastError = pixelpart_unity::invalidArgumentError;
-		return pixelpart::id_t::nullValue;
+		return pixelpart::Id().value();
 	}
 
 	auto it = effectRuntime->effectAsset.effect().sceneGraph().begin();
@@ -63,7 +63,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartNode
 		return false;
 	}
 
-	return effectRuntime->effectAsset.effect().sceneGraph().contains(nodeId);
+	return effectRuntime->effectAsset.effect().sceneGraph().contains(pixelpart::Id(nodeId));
 }
 
 UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartNodeGetType(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::uint_t nodeId) {
@@ -91,7 +91,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartNodeG
 
 	try {
 		const pixelpart::Node& node =
-			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::id_t(nodeId));
+			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::Id(nodeId));
 
 		if(dynamic_cast<const pixelpart::GroupNode*>(&node)) {
 			return static_cast<pixelpart_unity::int_t>(PixelpartNodeType::groupNode);
@@ -152,7 +152,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartNodeG
 
 	try {
 		const pixelpart::Node& node =
-			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::id_t(nodeId));
+			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::Id(nodeId));
 		if(node.name().empty()) {
 			return 0;
 		}
@@ -173,12 +173,12 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::int_t UNITY_INTERFACE_API PixelpartNodeG
 UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartNodeGetParentId(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::uint_t nodeId) {
 	if(!effectRuntime) {
 		pixelpart_unity::lastError = pixelpart_unity::invalidEffectRuntimeError;
-		return pixelpart::id_t::nullValue;
+		return pixelpart::Id().value();
 	}
 
 	try {
 		const pixelpart::Node& node =
-			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::id_t(nodeId));
+			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::Id(nodeId));
 
 		return node.parentId().value();
 	}
@@ -186,7 +186,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::uint_t UNITY_INTERFACE_API PixelpartNode
 		pixelpart_unity::lastError = std::string(e.what());
 	}
 
-	return pixelpart::id_t::nullValue;
+	return pixelpart::Id().value();
 }
 
 UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartNodeSetLifetimeStart(pixelpart_unity::EffectRuntime* effectRuntime, pixelpart_unity::uint_t nodeId, pixelpart_unity::float_t value) {
@@ -197,7 +197,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartNodeSetLifetimeStart(pi
 
 	try {
 		pixelpart::Node& node =
-			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::id_t(nodeId));
+			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::Id(nodeId));
 
 		node.lifetimeStart(pixelpart_unity::fromUnity(value));
 	}
@@ -214,7 +214,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartNodeSetLifetimeDuration
 
 	try {
 		pixelpart::Node& node =
-			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::id_t(nodeId));
+			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::Id(nodeId));
 
 		node.lifetimeDuration(pixelpart_unity::fromUnity(value));
 	}
@@ -231,7 +231,7 @@ UNITY_INTERFACE_EXPORT void UNITY_INTERFACE_API PixelpartNodeSetRepeat(pixelpart
 
 	try {
 		pixelpart::Node& node =
-			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::id_t(nodeId));
+			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::Id(nodeId));
 
 		node.repeat(value);
 	}
@@ -248,7 +248,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::float_t UNITY_INTERFACE_API PixelpartNod
 
 	try {
 		const pixelpart::Node& node =
-			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::id_t(nodeId));
+			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::Id(nodeId));
 
 		return pixelpart_unity::toUnity(node.lifetimeStart());
 	}
@@ -267,7 +267,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::float_t UNITY_INTERFACE_API PixelpartNod
 
 	try {
 		const pixelpart::Node& node =
-			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::id_t(nodeId));
+			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::Id(nodeId));
 
 		return pixelpart_unity::toUnity(node.lifetimeDuration());
 	}
@@ -286,7 +286,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartNode
 
 	try {
 		const pixelpart::Node& node =
-			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::id_t(nodeId));
+			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::Id(nodeId));
 
 		return node.repeat();
 	}
@@ -305,7 +305,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartNode
 
 	try {
 		const pixelpart::Node& node =
-			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::id_t(nodeId));
+			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::Id(nodeId));
 
 		return node.active(effectRuntime->effectEngine->context());
 	}
@@ -324,7 +324,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::float_t UNITY_INTERFACE_API PixelpartNod
 
 	try {
 		const pixelpart::Node& node =
-			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::id_t(nodeId));
+			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::Id(nodeId));
 
 		return pixelpart_unity::toUnity(node.life(effectRuntime->effectEngine->context()));
 	}
@@ -343,7 +343,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float3_t>* UNITY_I
 
 	try {
 		pixelpart::Node& node =
-			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::id_t(nodeId));
+			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::Id(nodeId));
 
 		return &node.position();
 	}
@@ -362,7 +362,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float3_t>* UNITY_I
 
 	try {
 		pixelpart::Node& node =
-			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::id_t(nodeId));
+			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::Id(nodeId));
 
 		return &node.rotation();
 	}
@@ -381,7 +381,7 @@ UNITY_INTERFACE_EXPORT pixelpart::AnimatedProperty<pixelpart::float3_t>* UNITY_I
 
 	try {
 		pixelpart::Node& node =
-			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::id_t(nodeId));
+			effectRuntime->effectAsset.effect().sceneGraph().at(pixelpart::Id(nodeId));
 
 		return &node.scale();
 	}

@@ -17,7 +17,7 @@
 #include <random>
 
 namespace pixelpart_unity {
-extern pixelpart::ShaderGraphSpecification shaderGraphSpecification;
+extern pixelpart::ShaderGraphSpecification shaderGraphSpecificationBiRP;
 extern pixelpart::ShaderGraphSpecification shaderGraphSpecificationURP;
 extern pixelpart::ShaderGraphSpecification shaderGraphSpecificationHDRP;
 

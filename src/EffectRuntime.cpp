@@ -1,7 +1,7 @@
 #include "EffectRuntime.h"
 #include "Common.h"
 #include "Error.h"
-#include "ShaderGraphSpecification.h"
+#include "ShaderGraphSpecificationBiRP.h"
 #include "ShaderGraphSpecificationURP.h"
 #include "ShaderGraphSpecificationHDRP.h"
 #include "pixelpart-runtime/math/Common.h"
@@ -33,7 +33,7 @@
 #endif
 
 namespace pixelpart_unity {
-pixelpart::ShaderGraphSpecification shaderGraphSpecification = pixelpart::ShaderGraphSpecification();
+pixelpart::ShaderGraphSpecification shaderGraphSpecificationBiRP = pixelpart::ShaderGraphSpecification();
 pixelpart::ShaderGraphSpecification shaderGraphSpecificationURP = pixelpart::ShaderGraphSpecification();
 pixelpart::ShaderGraphSpecification shaderGraphSpecificationHDRP = pixelpart::ShaderGraphSpecification();
 
@@ -55,8 +55,8 @@ UNITY_INTERFACE_EXPORT void* UNITY_INTERFACE_API PixelpartLoadEffectResource(con
 
 		try {
 			nlohmann::ordered_json jsonShaderGraphSpecification = nlohmann::json::parse(
-				PixelpartShaderGraphSpecification_json,
-				PixelpartShaderGraphSpecification_json + PixelpartShaderGraphSpecification_json_size);
+				PixelpartShaderGraphSpecificationBiRP_json,
+				PixelpartShaderGraphSpecificationBiRP_json + PixelpartShaderGraphSpecificationBiRP_json_size);
 			nlohmann::ordered_json jsonShaderGraphSpecificationURP = nlohmann::json::parse(
 				PixelpartShaderGraphSpecificationURP_json,
 				PixelpartShaderGraphSpecificationURP_json + PixelpartShaderGraphSpecificationURP_json_size);
@@ -64,11 +64,11 @@ UNITY_INTERFACE_EXPORT void* UNITY_INTERFACE_API PixelpartLoadEffectResource(con
 				PixelpartShaderGraphSpecificationHDRP_json,
 				PixelpartShaderGraphSpecificationHDRP_json + PixelpartShaderGraphSpecificationHDRP_json_size);
 
-			pixelpart_unity::shaderGraphSpecification = jsonShaderGraphSpecification;
+			pixelpart_unity::shaderGraphSpecificationBiRP = jsonShaderGraphSpecification;
 			pixelpart_unity::shaderGraphSpecificationURP = jsonShaderGraphSpecificationURP;
 			pixelpart_unity::shaderGraphSpecificationHDRP = jsonShaderGraphSpecificationHDRP;
 
-			pixelpart::ShaderGraph::specification = pixelpart_unity::shaderGraphSpecification;
+			pixelpart::ShaderGraph::specification = pixelpart_unity::shaderGraphSpecificationBiRP;
 
 #ifdef PIXELPART_RUNTIME_MULTITHREADING
 			pixelpart_unity::threadPool = std::make_shared<pixelpart::StdThreadPool>(std::thread::hardware_concurrency());

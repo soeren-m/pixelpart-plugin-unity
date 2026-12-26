@@ -435,7 +435,7 @@ UNITY_INTERFACE_EXPORT pixelpart_unity::bool_t UNITY_INTERFACE_API PixelpartBuil
 				pixelpart::ShaderGraph::specification = pixelpart_unity::shaderGraphSpecificationHDRP;
 				break;
 			default:
-				pixelpart::ShaderGraph::specification = pixelpart_unity::shaderGraphSpecification;
+				pixelpart::ShaderGraph::specification = pixelpart_unity::shaderGraphSpecificationBiRP;
 				break;
 		}
 

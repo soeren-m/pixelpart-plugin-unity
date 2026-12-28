@@ -823,6 +823,46 @@ namespace Pixelpart
 
         #endregion
 
+        #region Coordinates
+
+        /// <summary>
+        /// Return the given point converted to the effect's coordinate space.
+        /// </summary>
+        /// <remarks>
+        /// Use this method when you set positions as effect inputs, for example.
+        /// </remarks>
+        /// <param name="point">Point to convert</param>
+        /// <returns>Converted point</returns>
+        public Vector3 ToEffectCoordinates(Vector3 point)
+        {
+            var finalScale = FinalEffectScale;
+
+            return new Vector3(
+                point.x / finalScale.x,
+                point.y / finalScale.y,
+                -point.z / finalScale.z);
+        }
+
+        /// <summary>
+        /// Return the given point converted back from the effect's coordinate space.
+        /// </summary>
+        /// <remarks>
+        /// Opposite of <see cref="ToEffectCoordinates"/>.
+        /// </remarks>
+        /// <param name="point">Point to convert</param>
+        /// <returns>Converted point</returns>
+        public Vector3 FromEffectCoordinates(Vector3 point)
+        {
+            var finalScale = FinalEffectScale;
+
+            return new Vector3(
+                point.x * finalScale.x,
+                point.y * finalScale.y,
+                -point.z * finalScale.z);
+        }
+
+        #endregion
+
         private void InitEffect()
         {
             DeleteEffect();
